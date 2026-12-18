@@ -28,14 +28,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
+
     # Third party apps
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
     'drf_spectacular',
-    
+
     # Domain apps
     'authentication',
     'departments',
@@ -81,6 +81,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'hospital_core.wsgi.application'
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': env('DB_NAME'),
+#         'USER': env('DB_USER'),
+#         'PASSWORD': env('DB_PASSWORD'),
+#         'HOST': env('DB_HOST', default='localhost'),
+#         'PORT': env('DB_PORT', default='5432'),
+#     }
+# }
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -89,8 +100,12 @@ DATABASES = {
         'PASSWORD': env('DB_PASSWORD'),
         'HOST': env('DB_HOST', default='localhost'),
         'PORT': env('DB_PORT', default='5432'),
+        'OPTIONS': {
+            'sslmode': 'require',
+        },
     }
 }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -213,14 +228,16 @@ SESSION_REFRESH_TOKEN_LIFETIME = timedelta(hours=12)
 # way, invalidates it.
 # ---------------------------------------------------------------------------
 FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:5173')
-PASSWORD_RESET_TIMEOUT = env('PASSWORD_RESET_TIMEOUT', cast=int, default=60 * 60)
+PASSWORD_RESET_TIMEOUT = env(
+    'PASSWORD_RESET_TIMEOUT', cast=int, default=60 * 60)
 
 # Console in development, so the reset flow is exercisable with no mail server
 # at all -- the link is printed to the runserver output.
 EMAIL_BACKEND = env('EMAIL_BACKEND', default=(
     'django.core.mail.backends.console.EmailBackend' if DEBUG
     else 'django.core.mail.backends.smtp.EmailBackend'))
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='no-reply@hospital.local')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL',
+                         default='no-reply@hospital.local')
 EMAIL_HOST = env('EMAIL_HOST', default='')
 EMAIL_PORT = env('EMAIL_PORT', cast=int, default=587)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
