@@ -179,7 +179,7 @@ REST_FRAMEWORK = {
         # Credential endpoints are the ones worth guessing at, so they get
         # their own much tighter budget via ScopedRateThrottle.
         'login': '10/min',
-        'register': '10/hour',
+        'register': '30/hour',
         'password_change': '5/hour',
         # Sending mail costs real money and a reset link is a live credential,
         # so the request endpoint gets the tightest budget of the lot.
