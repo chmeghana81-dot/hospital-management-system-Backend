@@ -1,6 +1,4 @@
 from urllib.parse import urlparse, parse_qsl
-from dotenv import load_dotenv
-import os
 from pathlib import Path
 from datetime import timedelta
 import sys
