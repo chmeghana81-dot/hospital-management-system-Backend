@@ -1,3 +1,6 @@
+from urllib.parse import urlparse, parse_qsl
+from dotenv import load_dotenv
+import os
 from pathlib import Path
 from datetime import timedelta
 import sys
@@ -82,17 +85,35 @@ TEMPLATES = [
 WSGI_APPLICATION = 'hospital_core.wsgi.application'
 
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': env('DB_NAME'),
+#         'USER': env('DB_USER'),
+#         'PASSWORD': env('DB_PASSWORD'),
+#         'HOST': env('DB_HOST', default='localhost'),
+#         'PORT': env('DB_PORT', default='5432'),
+#         'OPTIONS': {
+#             "sslmode": env('DB_SSLMODE', default='disable'),
+#         },
+#     }
+# }
+
+
+# Add these at the top of your settings.
+
+# Replace the DATABASES section of your settings.py with this
+tmpPostgres = urlparse(env("DATABASE_URL"))
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': env('DB_NAME'),
-        'USER': env('DB_USER'),
-        'PASSWORD': env('DB_PASSWORD'),
-        'HOST': env('DB_HOST', default='localhost'),
-        'PORT': env('DB_PORT', default='5432'),
-        'OPTIONS': {
-            "sslmode": env('DB_SSLMODE', default='disable'),
-        },
+        'NAME': tmpPostgres.path.replace('/', ''),
+        'USER': tmpPostgres.username,
+        'PASSWORD': tmpPostgres.password,
+        'HOST': tmpPostgres.hostname,
+        'PORT': 5432,
+        'OPTIONS': dict(parse_qsl(tmpPostgres.query)),
     }
 }
 
